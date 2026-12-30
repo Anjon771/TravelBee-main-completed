@@ -1,172 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel Bee</title>
-    <link rel="stylesheet" href="./style/index.css" />
-    <link rel="stylesheet" href="./style/navbar.css" />
-    <link rel="stylesheet" href="./style/footer.css" />
-  </head>
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Bee | Busy going nowhere</title>
+<meta name="description" content="A travel page where a bee flies between four places as you scroll, with nine trips to choose.">
+<link rel="icon" href="img/bee.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main">Travel Bee</a>
+  <nav aria-label="Main"><a href="#make">The route</a><a href="#menu">Trips</a><a href="#about">The hive</a><a href="#find">Going</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="far"></div>
+  <h1><span><i>Busy going</i></span> <span><i>nowhere</i></span></h1>
+  <div class="prod"><img src="img/bee.webp" alt="A drawn bee with brown wings" width="472" height="500"></div>
+  <div class="say"><p>Short trips that go from one nice thing to the next one.</p><a class="btn" href="#menu">See the trips</a></div>
+</div></section>
 
-  <style>
-    /* Popup container */
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 50%;
-      height: 50%;
-      background: inherit;
-      filter: blur(5px); /* Adjust the blur amount as needed */
-      z-index: -1;
-    }
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><svg viewBox="0 0 600 600"><defs><clipPath id="c0"><path d="M0-104L90-52V52L0 104L-90 52V-52Z"/></clipPath><clipPath id="c1"><path d="M0-104L90-52V52L0 104L-90 52V-52Z"/></clipPath><clipPath id="c2"><path d="M0-104L90-52V52L0 104L-90 52V-52Z"/></clipPath><clipPath id="c3"><path d="M0-104L90-52V52L0 104L-90 52V-52Z"/></clipPath></defs><path id="fly" d="M20 40C60 0 120 60 150 130C200 260 330 60 450 190C560 330 330 300 160 400C40 480 230 610 450 470" fill="none" stroke="#2b1d05" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/><g class="hex" data-x="150" data-y="130"><path d="M0-116L100-58V58L0 116L-100 58V-58Z" fill="#fff"/><g clip-path="url(#c0)"><image href="img/beach.webp" x="-160" y="-106" width="320" height="212" preserveAspectRatio="xMidYMid slice"/></g></g><g class="hex" data-x="450" data-y="190"><path d="M0-116L100-58V58L0 116L-100 58V-58Z" fill="#fff"/><g clip-path="url(#c1)"><image href="img/lake.webp" x="-160" y="-106" width="320" height="212" preserveAspectRatio="xMidYMid slice"/></g></g><g class="hex" data-x="160" data-y="400"><path d="M0-116L100-58V58L0 116L-100 58V-58Z" fill="#fff"/><g clip-path="url(#c2)"><image href="img/camp.webp" x="-160" y="-106" width="320" height="212" preserveAspectRatio="xMidYMid slice"/></g></g><g class="hex" data-x="450" data-y="470"><path d="M0-116L100-58V58L0 116L-100 58V-58Z" fill="#fff"/><g clip-path="url(#c3)"><image href="img/table.webp" x="-160" y="-106" width="320" height="212" preserveAspectRatio="xMidYMid slice"/></g></g><g id="bee"><image href="img/bee.webp" x="-52" y="-52" width="104" height="104"/></g></svg></div>
+  <div><h2>Today it goes to</h2><ol id="steps">
+    <li><h3>The beach, 7 am</h3><p>Nobody there yet. Pick the best chair.</p></li>
+    <li><h3>The lake, 11 am</h3><p>A long boat, a loud engine, green water.</p></li>
+    <li><h3>The fire, 8 pm</h3><p>Someone always brings a guitar. Someone can always play it.</p></li>
+    <li><h3>The kitchen, late</h3><p>They were closed. They opened again for you.</p></li>
+  </ol></div>
+</div></div></section>
 
-    .popup-container {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: #dccfcf;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-      z-index: 1;
-    }
-    .popup-content img {
-      width: 70%;
-      height: 70%;
-    }
-    #close-btn {
-      cursor: pointer;
-      background-color: rgb(249, 2, 2);
-      color: #dccfcf;
-    }
-  </style>
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Trips</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
 
-  <body>
-    <nav class="aboutnav"></nav>
-
-    <section id="head">
-      <img src="./images/wepik-export-20231213110057mS4X.jpeg" alt="image" />
-      <div class="text-data">
-        <div class="text-head">Live your <span>Adventure</span></div>
-        <div>
-          Don't wait till tomorrow, discover your adventure now and feel the
-          sensation of closeness to nature around you
-        </div>
-      </div>
-    </section>
-
-    <!-- <section id="popular-destination">
-      <div>FIND <span>POPULAR</span> DESTINATIONS</div>
-      <div id="dest-cards"></div>
-    </section> -->
-
-    <section id="stories">
-      <div>
-        <img src="./images/stories.png" alt="" />
-      </div>
-      <div id="s-text">
-        <div id="s-title">OUR <span>STORIES</span> WITH ADVENTURES</div>
-        <div>
-          We are experienced in bringing adventures to start their journey, all
-          outdoor destinations in the world are our specialities.
-        </div>
-        <div>
-          So don't hesitate to start your adventure right now, nature has
-          already called you!
-        </div>
-        <div id="s-data">
-          <div>
-            <h2>12K+</h2>
-            <p>Success Journey</p>
-          </div>
-          <div>
-            <h2>16+</h2>
-            <p>Award Winning</p>
-          </div>
-          <div>
-            <h2>20+</h2>
-            <p>Years Of Experience</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="adventure">
-      <div>
-        <div id="adv-title">
-          START YOUR NEW <span>ADVENTURE</span> AROUND THE WORLD
-        </div>
-        <div>
-          There are many amazing destinations scatterd aroun dthe world, you
-          should try to visit all of them.
-        </div>
-      </div>
-      <div id="adv-img">
-        <img src="./images/tempsnip.png" alt="" />
-      </div>
-    </section>
-
-    <section id="about-us">
-      <div id="about-text">
-        <div id="about-title">WHAT ADVENTURES SAY <span>ABOUT US</span></div>
-        <div>
-          See and discover what adventures tell us about their journey with us,
-          we always listen to ehatever experiences they have to say.
-        </div>
-        <!-- <div id="about-card">
-          <div></div>
-          <div></div>
-          <div></div>
-          <div></div>
-        </div> -->
-      </div>
-      <div>
-        <img src="./images/girl.jpeg" alt="" />
-      </div>
-    </section>
-
-    <section id="get-started">
-      <div id="start-text">
-        <div id="start-title">GET STARTED WITH <span>TRAVEL BEE</span></div>
-        <p>
-          Subscribe and find super attractive price quotes from us, we wait for
-          you at best destination
-        </p>
-        <button href="#">Get Started</button>
-      </div>
-    </section>
-
-    <footer></footer>
-
-    <!-- Popup container -->
-    <div id="popup-container" class="popup-container">
-      <div class="popup-content">
-        <img
-          src="pics/lake-boat.jpg"
-          alt="Advertisement Image"
-          style="max-width: 100%"
-        />
-        <p>🌟 Exclusive Travel Deals Just for You! 🌟</p>
-        <p>
-          ✈️ Explore the breathtaking beaches of Bali! 50% off on your next
-          tropical getaway.
-        </p>
-        <p>
-          🗺️ Embark on a European adventure! Save $200 on any European tour
-          package.
-        </p>
-        <p>
-          🏨 Luxurious stay at our partnered hotels! Book now and get a
-          complimentary spa session.
-        </p>
-        <button id="close-btn">Close</button>
-      </div>
-    </div>
-  </body>
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Who lives in the hive</h2><p class="rise">Six people, one office, a very big map with pins in it. We have slept in every bed that we sell.</p><p class="rise">Call us and a person picks up. If nobody picks up, we are travelling.</p></div>
+  <div class="pic2 rise"><img src="img/rock.webp" alt="Two friends on a rock above a valley" width="1100" height="733" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/family.webp" alt="A family laughs in the door of a tent" width="1100" height="733" loading="lazy"></div>
+  <div><h2 class="rise">Three clicks and a jumper</h2><p class="rise">Put trips in your list and send it. We write back with dates, trains and what the weather thinks.</p><p class="rise"><a class="btn" href="#menu">Choose a trip</a></p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(31vw,496px)"><span style="--i:0">B</span><span style="--i:1">u</span><span style="--i:2">z</span><span style="--i:3">z</span></p><div class="wrap foot"><p>Home before dark. Maybe.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your trips</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Ask for dates</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
+</body>
 </html>
-<script type="module" src="./script/index.js"></script>
